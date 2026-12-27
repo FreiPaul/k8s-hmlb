@@ -8,7 +8,7 @@ COMMON_OPTS = \
 	--install-disk /dev/sda \
 	--install-image factory.talos.dev/metal-installer-secureboot/$(SCHEMATIC):$(TALOS_VERSION)
 
-.PHONY: gen-cp1 gen-cp2 validate-cp1 validate-worker1
+.PHONY: gen-cp1 gen-worker1 gen-worker2 gen-storage1 validate-cp1 validate-worker1 validate-worker2 validate-storage1
 
 gen-cp1:
 	$(COMMON_OPTS) \
@@ -30,3 +30,10 @@ gen-worker2:
 	--output ~/talos-lab/worker2.yaml --force
 validate-worker2: gen-worker2
 	talosctl validate --mode metal --config ~/talos-lab/worker2.yaml
+gen-storage1:
+	$(COMMON_OPTS) \
+	--config-patch-worker @patches/storage1.yaml \
+	--output-types worker \
+	--output ~/talos-lab/storage1.yaml --force
+validate-storage1: gen-storage1
+	talosctl validate --mode metal --config ~/talos-lab/storage1.yaml

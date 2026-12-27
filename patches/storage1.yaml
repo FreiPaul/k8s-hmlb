@@ -1,0 +1,26 @@
+apiVersion: v1alpha1
+kind: LinkConfig
+name: ens18
+up: true
+addresses:
+  - address: 192.168.178.14/24
+routes:
+  - gateway: 192.168.178.1
+---
+apiVersion: v1alpha1
+kind: HostnameConfig
+auto: off
+hostname: storage1
+---
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+provisioning:
+  diskSelector:
+    match: disk.size > 30u * GB && disk.size < 60u * GB
+---
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+labels:
+    openebs.io/engine: mayastor
+taints:
+    role: storage:NoSchedule
