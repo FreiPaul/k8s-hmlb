@@ -1,0 +1,34 @@
+apiVersion: v1alpha1
+kind: VolumeConfig
+name: STATE
+encryption:
+  provider: luks2
+  keys:
+    - tpm: {}
+      slot: 0
+---
+apiVersion: v1alpha1
+kind: VolumeConfig
+name: EPHEMERAL
+encryption:
+  provider: luks2
+  keys:
+    - kms:
+        endpoint: https://192.168.178.15:4050
+      slot: 0
+---
+apiVersion: v1alpha1
+kind: TrustedRootsConfig
+name: kms-cert
+certificates: |
+  -----BEGIN CERTIFICATE-----
+  MIIBiDCCAS2gAwIBAgIUNSpQiJnvUOXjoKAvIfFvwU7oDrAwCgYIKoZIzj0EAwIw
+  GTEXMBUGA1UEAwwOaG9tZWxhYi1rbXMtY2EwHhcNMjYxMjI3MTc0MDAyWhcNMzYx
+  MjI0MTc0MDAyWjAZMRcwFQYDVQQDDA5ob21lbGFiLWttcy1jYTBZMBMGByqGSM49
+  AgEGCCqGSM49AwEHA0IABPeYUllP09w7KfhAIt3tdvXo54PGHqOXidiWSs7hM7HF
+  ZX6ApwBGR8f5adJuxA0zYs6Hks60rOy8Ztwxy4zACbujUzBRMB0GA1UdDgQWBBRR
+  8GzbN0EDmy/9oBhO+V6++i8plzAfBgNVHSMEGDAWgBRR8GzbN0EDmy/9oBhO+V6+
+  +i8plzAPBgNVHRMBAf8EBTADAQH/MAoGCCqGSM49BAMCA0kAMEYCIQCNQhC+KxRA
+  1naxWS2rnjmjPfIB7ujRs9C7TLtnS4RH6gIhAPuXTofTdjrB64FPBd5tuKgceY7d
+  euZ8vTyxh3KvUd0P
+  -----END CERTIFICATE-----
