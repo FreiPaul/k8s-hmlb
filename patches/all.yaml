@@ -32,3 +32,10 @@ certificates: |
   1naxWS2rnjmjPfIB7ujRs9C7TLtnS4RH6gIhAPuXTofTdjrB64FPBd5tuKgceY7d
   euZ8vTyxh3KvUd0P
   -----END CERTIFICATE-----
+---
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+nodeIP:
+  validSubnets:
+    - 192.168.178.0/24
+    - "!192.168.178.10/32"
