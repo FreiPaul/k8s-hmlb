@@ -21,11 +21,22 @@ provisioning:
 apiVersion: v1alpha1
 kind: KubeNodeConfig
 labels:
-    openebs.io/engine: mayastor
+  node.longhorn.io/create-default-disk: "true"
 taints:
     role: storage:NoSchedule
 ---
 apiVersion: v1alpha1
-kind: SysctlConfig
-params:
-  vm.nr_hugepages: "1024"
+kind: UserVolumeConfig
+name: longhorn
+volumeType: disk
+provisioning:
+  diskSelector:
+    match: disk.size > 900u * GB && disk.size < 1100u * GB
+filesystem:
+  type: xfs
+encryption:
+  provider: luks2
+  keys:
+    - slot: 0
+      kms:
+        endpoint: https://192.168.178.15:4050

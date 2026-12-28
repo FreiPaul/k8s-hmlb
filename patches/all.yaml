@@ -41,6 +41,11 @@ nodeIP:
     - "!192.168.178.10/32"
 ---
 apiVersion: v1alpha1
-kind: UserVolumeConfig
-name: openebs
-volumeType: directory
+kind: KubeSpanConfig
+enabled: true
+filters:
+  endpoints:
+    - 192.168.178.0/24
+    - "!192.168.178.10/32"
+  excludeAdvertisedNetworks:
+    - "100.64.0.0/10"
