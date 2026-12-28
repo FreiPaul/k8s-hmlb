@@ -28,13 +28,13 @@ spec:
       localpv:
         basePath: /var/mnt/openebs/localpv-provisioner/
     mayastor:
-      interruptMode:
-        enabled: true
       csi:
         node:
           initContainers:
             enabled: false
       io_engine:
+        interruptMode:
+          enabled: true
         target:
           nvmf:
             iface: name:tailscale0
