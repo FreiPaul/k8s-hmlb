@@ -28,6 +28,8 @@ spec:
       localpv:
         basePath: /var/mnt/openebs/localpv-provisioner/
     mayastor:
+      interruptMode:
+        enabled: true
       csi:
         node:
           initContainers:
