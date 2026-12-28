@@ -39,3 +39,8 @@ nodeIP:
   validSubnets:
     - 192.168.178.0/24
     - "!192.168.178.10/32"
+---
+apiVersion: v1alpha1
+kind: UserVolumeConfig
+name: openebs
+volumeType: directory
