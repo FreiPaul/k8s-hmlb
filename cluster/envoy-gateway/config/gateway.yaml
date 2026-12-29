@@ -6,6 +6,17 @@ metadata:
 spec:
   gatewayClassName: envoy
   listeners:
+    - name: https
+      protocol: HTTPS
+      port: 443
+      hostname: "*.k8s.freipaul.com"
+      allowedRoutes:
+        namespaces:
+          from: All
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: k8s-wildcard-tls
     - name: http
       protocol: HTTP
       port: 80
