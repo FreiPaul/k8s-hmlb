@@ -5,3 +5,4 @@ resources:
   - storage
   - metallb
   - envoy-gateway
+  - cert-manager
