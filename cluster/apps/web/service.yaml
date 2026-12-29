@@ -4,6 +4,7 @@ metadata:
     name: web
     namespace: web
 spec:
+  type: LoadBalancer
   selector:
     app: web
   ports:

@@ -1,0 +1,9 @@
+# configures, which IP address pool will be used for assigning ips
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: lan
+  namespace: metallb-system
+spec:
+  addresses:
+    - 192.168.178.20/32
