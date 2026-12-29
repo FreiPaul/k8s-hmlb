@@ -22,7 +22,7 @@ spec:
           - name: DOMAIN
             value: "https://vault.k8s.freipaul.com"
           - name: SIGNUPS_ALLOWED
-            value: "true"
+            value: "false"
           - name: ADMIN_TOKEN
             valueFrom:
               secretKeyRef:
