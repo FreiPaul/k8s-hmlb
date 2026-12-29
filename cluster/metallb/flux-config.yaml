@@ -1,4 +1,4 @@
-# separate the metallb config from rest to not have bootstrap collision when ip is not assigned yet
+# separate the metallb config from rest to not have bootstrap collision when types are not loaded
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
