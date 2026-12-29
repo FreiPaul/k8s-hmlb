@@ -4,3 +4,4 @@ resources:
   - apps/web
   - storage
   - metallb
+  - envoy-gateway
