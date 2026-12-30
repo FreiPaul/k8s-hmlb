@@ -1,0 +1,85 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: immich-server
+    namespace: immich
+spec:
+  selector:
+    matchLabels:
+      app: immich-server
+  replicas: 1
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: immich-server
+    spec:
+      enableServiceLinks: false
+      containers:
+      - name: immich-server
+        image: ghcr.io/immich-app/immich-server:v4.0.1
+        env:
+          - name: DB_HOSTNAME
+            value: immich-postgres
+          - name: DB_DATABASE_NAME
+            value: immich
+          - name: DB_USERNAME
+            valueFrom:
+              secretKeyRef:
+                name: immich-pg-secret
+                key: db-username
+          - name: DB_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: immich-pg-secret
+                key: db-password
+          - name: REDIS_HOSTNAME
+            value: immich-valkey
+          - name: IMMICH_CONFIG_MACHINE_LEARNING_ENABLED
+            value: "false"
+          - name: TZ
+            value: Europe/Berlin
+        ports:
+        - name: http
+          containerPort: 2283
+        volumeMounts:
+          - name: data
+            mountPath: /data
+          - name: empty-dir
+            mountPath: /cache
+        resources:
+          requests:
+            cpu: 10m
+            memory: 1Gi
+          limits:
+            memory: 3Gi
+        livenessProbe:
+          httpGet:
+            path: /api/server/ping
+            port: http
+          initialDelaySeconds: 20
+          periodSeconds: 30
+          timeoutSeconds: 5
+        readinessProbe:
+          httpGet:
+            path: /api/server/ping
+            port: http
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          timeoutSeconds: 5
+        startupProbe:
+          httpGet:
+            path: /api/server/ping
+            port: http
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          failureThreshold: 60
+          timeoutSeconds: 5
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: immich-data
+        - name: empty-dir
+          emptyDir:
+            sizeLimit: 2Gi
