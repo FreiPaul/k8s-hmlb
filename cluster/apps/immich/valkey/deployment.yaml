@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: immich-valkey
+    namespace: immich
+spec:
+  selector:
+    matchLabels:
+      app: immich-valkey
+  replicas: 1
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: immich-valkey
+    spec:
+      containers:
+      - name: immich-valkey
+        image: docker.io/valkey/valkey:9
+        ports:
+        - name: http
+          containerPort: 6379
+        resources:
+          requests:
+            memory: 64Mi
+          limits:
+            memory: 256Mi
+        readinessProbe:
+          exec:
+            command: ["valkey-cli", "ping"]

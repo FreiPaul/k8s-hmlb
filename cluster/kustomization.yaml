@@ -11,3 +11,4 @@ resources:
   - apps/nextcloud
   - apps/euro-office
   - apps/whiteboard
+  - apps/immmich
