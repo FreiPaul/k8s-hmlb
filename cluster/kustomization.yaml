@@ -9,3 +9,4 @@ resources:
   - tailscale
   - apps/vaultwarden
   - apps/nextcloud
+  - apps/euro-office

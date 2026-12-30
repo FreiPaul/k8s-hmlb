@@ -28,6 +28,9 @@ spec:
         namespace: envoy-gateway-system
     nextcloud:
       host: cloud.k8s.freipaul.com
+      trustedDomains:
+        - cloud.k8s.freipaul.com
+        - nextcloud.nextcloud.svc.cluster.local
       existingSecret:
         enabled: true
         secretName: nextcloud-secret

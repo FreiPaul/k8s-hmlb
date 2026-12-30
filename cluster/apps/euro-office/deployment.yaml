@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: eurooffice
+    namespace: eurooffice
+spec:
+  selector:
+    matchLabels:
+      app: eurooffice
+  replicas: 1
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: eurooffice
+    spec:
+      containers:
+      - name: eurooffice
+        image: ghcr.io/euro-office/documentserver:v9.3.10
+        ports:
+        - name: http
+          containerPort: 80
+        env:
+          - name: JWT_SECRET
+            valueFrom:
+              secretKeyRef:
+                name: eurooffice-secret
+                key: JWT_SECRET
+          - name: ALLOW_PRIVATE_IP_ADDRESS
+            value: "true"
+        resources:
+          requests:
+            memory: 4Gi
+          limits:
+            memory: 5Gi
+        readinessProbe:
+          httpGet:
+            path: /healthcheck
+            port: http
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        startupProbe:
+          httpGet:
+            path: /healthcheck
+            port: http
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          failureThreshold: 60
