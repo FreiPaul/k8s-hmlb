@@ -8,3 +8,4 @@ resources:
   - cert-manager
   - tailscale
   - apps/vaultwarden
+  - apps/nextcloud
