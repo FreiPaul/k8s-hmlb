@@ -13,3 +13,4 @@ resources:
   - apps/whiteboard
   - apps/immich
   - flux
+  - intel-gpu
