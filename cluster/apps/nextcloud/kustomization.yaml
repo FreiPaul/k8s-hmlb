@@ -6,4 +6,5 @@ resources:
   - namespace.yaml
   - secret.yaml
   - eurooffice-secret.yaml
+  - whiteboard-secret.yaml
   - postgres

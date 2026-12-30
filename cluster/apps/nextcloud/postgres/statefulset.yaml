@@ -60,6 +60,7 @@ spec:
             command: ["pg_isready", "-h", "127.0.0.1"]
           initialDelaySeconds: 20
           periodSeconds: 30
+          failureThreshold: 10
         readinessProbe:
           exec:
             command: ["pg_isready", "-h", "127.0.0.1"]

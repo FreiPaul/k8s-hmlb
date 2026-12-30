@@ -10,3 +10,4 @@ resources:
   - apps/vaultwarden
   - apps/nextcloud
   - apps/euro-office
+  - apps/whiteboard
