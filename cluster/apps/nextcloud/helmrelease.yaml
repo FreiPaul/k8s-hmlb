@@ -19,6 +19,7 @@ spec:
       size: 8Gi
     startupProbe:
       enabled: true
+      failureThreshold: 60
     httpRoute:
       enabled: true
       hostnames:
@@ -28,6 +29,21 @@ spec:
         namespace: envoy-gateway-system
     nextcloud:
       host: cloud.k8s.freipaul.com
+      extraEnv:
+        - name: EO_JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: eurooffice-secret
+              key: JWT_SECRET
+      hooks:
+        post-installation: |
+          #!/bin/sh
+          set -e
+          php occ app:install eurooffice
+          php occ config:app:set eurooffice DocumentServerUrl --value="https://office.k8s.freipaul.com/"
+          php occ config:app:set eurooffice DocumentServerInternalUrl --value="http://eurooffice.eurooffice.svc.cluster.local/"
+          php occ config:app:set eurooffice StorageUrl --value="http://nextcloud.nextcloud.svc.cluster.local:8080/"
+          php occ config:app:set eurooffice jwt_secret --value="$EO_JWT_SECRET"
       trustedDomains:
         - cloud.k8s.freipaul.com
         - nextcloud.nextcloud.svc.cluster.local
@@ -39,4 +55,13 @@ spec:
     phpClientHttpsFix:
       enabled: true
       protocol: https
+    internalDatabase:
+      enabled: false
+    externalDatabase:
+      enabled: true
+      type: postgresql
+      host: nextcloud-postgres.nextcloud.svc:5432
+      existingSecret:
+        enabled: true
+        secretName: nextcloud-pg-secret
 
