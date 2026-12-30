@@ -4,10 +4,25 @@ kind: GitRepository
 metadata:
   name: homelab-repo
   namespace: flux-system
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
   interval: 1m
   url: ssh://git@github.com/FreiPaul/k8s-hmlb
   secretRef:
     name: k8s-hmlb-auth
+  ref:
+    branch: main
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: private-apps-repo
+  namespace: flux-system
+spec:
+  interval: 1m
+  url: ssh://git@github.com/FreiPaul/k8s-hmlb-private
+  secretRef:
+    name: private-apps
   ref:
     branch: main

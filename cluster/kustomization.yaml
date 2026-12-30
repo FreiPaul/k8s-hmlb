@@ -12,3 +12,4 @@ resources:
   - apps/euro-office
   - apps/whiteboard
   - apps/immich
+  - flux

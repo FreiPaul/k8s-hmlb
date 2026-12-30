@@ -4,6 +4,8 @@ kind: Kustomization
 metadata:
   name: homelab
   namespace: flux-system
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
   interval: 5m
   path: ./cluster
@@ -11,6 +13,23 @@ spec:
   sourceRef:
     kind: GitRepository
     name: homelab-repo
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: private-apps
+  namespace: flux-system
+spec:
+  interval: 5m
+  path: ./apps
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: private-apps-repo
   decryption:
     provider: sops
     secretRef:
