@@ -68,3 +68,26 @@ spec:
     ports:
       - protocol: TCP
         port: 2283
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-ml-internet
+  namespace: immich
+spec:
+  podSelector:
+    matchLabels:
+      app: immich-machine-learning
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+             - 192.168.178.0/24
+             - 10.244.0.0/16
+             - 100.64.0.0/10
+      ports:
+        - protocol: TCP
+          port: 443
