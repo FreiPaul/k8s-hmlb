@@ -15,9 +15,18 @@ spec:
       labels:
         app: vaultwarden
     spec:
+      automountServiceAccountToken: false
+      hostUsers: false
       containers:
       - name: vaultwarden
         image: vaultwarden/server:1.38.0-alpine
+        securityContext:
+          allowPrivilegeEscalation: false
+          seccompProfile:
+            type: RuntimeDefault
+          capabilities:
+            drop:
+              - ALL
         env:
           - name: DOMAIN
             value: "https://vault.k8s.freipaul.com"
