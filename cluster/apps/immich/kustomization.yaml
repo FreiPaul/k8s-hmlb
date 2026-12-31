@@ -5,3 +5,4 @@ resources:
   - postgres
   - valkey
   - server
+  - networkpolicy.yaml
