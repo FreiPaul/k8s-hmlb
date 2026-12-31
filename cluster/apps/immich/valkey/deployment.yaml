@@ -15,11 +15,23 @@ spec:
       labels:
         app: immich-valkey
     spec:
+      automountServiceAccountToken: false
+      hostUsers: false
       containers:
       - name: immich-valkey
         image: docker.io/valkey/valkey:9
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 999
+          runAsGroup: 999
+          allowPrivilegeEscalation: false
+          seccompProfile:
+            type: RuntimeDefault
+          capabilities:
+            drop:
+              - ALL
         ports:
-        - name: http
+        - name: valkey
           containerPort: 6379
         resources:
           requests:
