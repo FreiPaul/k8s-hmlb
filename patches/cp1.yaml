@@ -22,3 +22,11 @@ kind: EtcdMemberConfig
 advertisedSubnets:
   - 192.168.178.0/24
   - "!192.168.178.10/32"
+---
+apiVersion: v1alpha1
+kind: KubeFlannelCNIConfig
+kubeNetworkPoliciesEnabled: true
+kubeNetworkPoliciesArgs:
+  - --hostname-override=$(MY_NODE_NAME)
+  - --v=2
+  - --metrics-bind-address=127.0.0.1:9080

@@ -49,3 +49,8 @@ filters:
     - "!192.168.178.10/32"
   excludeAdvertisedNetworks:
     - "100.64.0.0/10"
+---
+apiVersion: v1alpha1
+kind: SysctlConfig
+params:
+  user.max_user_namespaces: "11255"
