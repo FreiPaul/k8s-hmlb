@@ -74,4 +74,4 @@ spec:
           type: DirectoryOrCreate
       nodeSelector:
         kubernetes.io/arch: amd64
-        kubernetes.io/hostname: worker3
+        kubernetes.io/hostname: worker1

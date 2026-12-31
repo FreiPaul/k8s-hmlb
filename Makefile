@@ -16,6 +16,7 @@ gen-cp1:
 	--output ~/talos-lab/cp1 --force
 validate-cp1: gen-cp1
 	talosctl validate --mode metal --config ~/talos-lab/cp1/controlplane.yaml
+gen-worker1: SCHEMATIC=e1e5938b27c67eaaa136ac5ba1466131250b92d0adc56db5932cea6dc5f6dbeb
 gen-worker1:
 	$(COMMON_OPTS) \
 	--config-patch-worker @patches/worker1.yaml \
