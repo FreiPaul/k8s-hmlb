@@ -8,3 +8,4 @@ resources:
   - eurooffice-secret.yaml
   - whiteboard-secret.yaml
   - postgres
+  - networkpolicy.yaml
