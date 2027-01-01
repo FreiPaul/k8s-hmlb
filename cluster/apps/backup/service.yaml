@@ -7,6 +7,7 @@ metadata:
     tailscale.com/tailnet-ip: "100.96.88.11"
     tailscale.com/hostname: k8s-backup
     tailscale.com/tags: "tag:k8s-backup"
+    kustomize.toolkit.fluxcd.io/ssa: IfNotPresent
 spec:
   type: ExternalName
   externalName: placeholder
