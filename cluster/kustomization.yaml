@@ -14,3 +14,4 @@ resources:
   - apps/immich
   - flux
   - intel-gpu
+  - apps/renovate
