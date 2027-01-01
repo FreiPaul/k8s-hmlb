@@ -1,0 +1,50 @@
+apiVersion: v1alpha1
+kind: LinkConfig
+name: ens18
+up: true
+addresses:
+  - address: 192.168.178.16/24
+routes:
+  - gateway: 192.168.178.1
+---
+apiVersion: v1alpha1
+kind: HostnameConfig
+auto: off
+hostname: storage2
+---
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+provisioning:
+  diskSelector:
+    match: disk.size > 30u * GB && disk.size < 60u * GB
+---
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+labels:
+  node.longhorn.io/create-default-disk: "true"
+taints:
+    role: storage:NoSchedule
+---
+apiVersion: v1alpha1
+kind: UserVolumeConfig
+name: longhorn
+volumeType: disk
+provisioning:
+  diskSelector:
+    match: disk.size > 900u * GB && disk.size < 1200u * GB
+filesystem:
+  type: xfs
+encryption:
+  provider: luks2
+  keys:
+    - slot: 0
+      kms:
+        endpoint: https://192.168.178.15:4050
+---
+apiVersion: v1alpha1
+kind: ExternalVolumeConfig
+name: immich
+filesystemType: virtiofs
+mount:
+  virtiofs:
+    tag: immich_probe

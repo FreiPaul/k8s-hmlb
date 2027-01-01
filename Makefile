@@ -38,3 +38,10 @@ gen-storage1:
 	--output ~/talos-lab/storage1.yaml --force
 validate-storage1: gen-storage1
 	talosctl validate --mode metal --config ~/talos-lab/storage1.yaml
+gen-storage2:
+	$(COMMON_OPTS) \
+	--config-patch-worker @patches/storage2.yaml \
+	--output-types worker \
+	--output ~/talos-lab/storage2.yaml --force
+validate-storage2: gen-storage2
+	talosctl validate --mode metal --config ~/talos-lab/storage2.yaml
