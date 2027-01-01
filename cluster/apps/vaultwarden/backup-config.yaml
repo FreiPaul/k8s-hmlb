@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: vaultwarden-backup
+  namespace: vaultwarden
+data:
+  known_hosts: |
+    rhea ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIuGDO988Ht7gEdXWMmSX1XERpNyoKrvl/Y2e0HBF/jU
+  config.yaml: |
+    source_directories:
+      - /data
+    exclude_patterns:
+      - /data/db.sqlite3*
+      - /data/tmp
+      - /data/icon_cache
+      - /data/lost+found
+    sqlite_databases:
+      - name: vaultwarden
+        path: /data/db.sqlite3
+    repositories:
+      - path: ssh://root@rhea.backup.svc.cluster.local/mnt/external-backup/offsite-k8s/vaultwarden
+        label: rhea
+    archive_name_format: "vaultwarden-{now}"
+  backup.sh: |
+    set -eu
+    RHEA=root@rhea.backup.svc.cluster.local
+    $BORG_RSH $RHEA hdd-on
+    trap '$BORG_RSH $RHEA hdd-off' EXIT
+    trap 'exit 1' TERM INT
+    borgmatic repo-create --encryption repokey-blake2
+    borgmatic create --stats

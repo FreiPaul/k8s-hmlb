@@ -1,0 +1,73 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: vaultwarden-backup
+  namespace: vaultwarden
+spec:
+  schedule: "30 3 * * *"
+  concurrencyPolicy: Forbid
+  timeZone: Europe/Berlin
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 3600
+      template:
+        metadata:
+          labels:
+            app: vaultwarden-backup
+        spec:
+          automountServiceAccountToken: false
+          hostUsers: false
+          affinity:
+            podAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                - labelSelector:
+                    matchLabels:
+                      app: vaultwarden
+                  topologyKey: kubernetes.io/hostname
+          containers:
+          - name: vaultwarden-backup-cronjob
+            image: ghcr.io/borgmatic-collective/borgmatic:2.2.3
+            command: ["bash", "/etc/borgmatic/backup.sh"]
+            securityContext:
+              allowPrivilegeEscalation: false
+              seccompProfile:
+                type: RuntimeDefault
+              capabilities:
+                drop:
+                  - ALL
+            imagePullPolicy: IfNotPresent
+            env:
+            - name: BORG_PASSPHRASE
+              valueFrom:
+                secretKeyRef:
+                  name: vaultwarden-backup
+                  key: passphrase
+            - name: BORG_RSH
+              value: "ssh -i /ssh/id_ed25519 -o IdentitiesOnly=yes -o HostKeyAlias=rhea -o UserKnownHostsFile=/etc/borgmatic/known_hosts -o StrictHostKeyChecking=yes -o ServerAliveInterval=30"
+            resources:
+              requests:
+                memory: 256Mi
+              limits:
+                memory: 1Gi
+            volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: ssh
+              mountPath: /ssh
+            - name: config
+              mountPath: /etc/borgmatic
+          restartPolicy: Never
+          volumes:
+          - name: config
+            configMap:
+              name: vaultwarden-backup
+          - name: ssh
+            secret:
+              secretName: vaultwarden-backup
+              defaultMode: 0400
+          - name: data
+            persistentVolumeClaim:
+              claimName: vaultwarden-data
+
+

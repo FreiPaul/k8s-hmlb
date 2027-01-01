@@ -8,3 +8,6 @@ resources:
   - httproute.yaml
   - pvc.yaml
   - networkpolicy.yaml
+  - backup-config.yaml
+  - backup-cronjob.yaml
+  - backup-secret.yaml
