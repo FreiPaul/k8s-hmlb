@@ -13,6 +13,22 @@ spec:
       sourceRef:
         kind: HelmRepository
         name: nextcloud
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+              name: nextcloud
+            patch: |
+              apiVersion: apps/v1
+              kind: Deployment
+              metadata:
+                name: nextcloud
+              spec:
+                template:
+                  spec:
+                    automountServiceAccountToken: false
+                    hostUsers: false
   values:
     persistence:
       enabled: true
@@ -28,6 +44,19 @@ spec:
       - name: lan
         namespace: envoy-gateway-system
     nextcloud:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 33
+        runAsGroup: 33
+        allowPrivilegeEscalation: false
+        seccompProfile:
+          type: RuntimeDefault
+        capabilities:
+          drop:
+            - ALL
+      podSecurityContext:
+        fsGroup: 33
+        fsGroupChangePolicy: OnRootMismatch
       host: cloud.k8s.freipaul.com
       extraEnv:
         - name: EO_JWT_SECRET
