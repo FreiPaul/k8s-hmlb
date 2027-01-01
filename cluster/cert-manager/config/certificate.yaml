@@ -10,4 +10,16 @@ spec:
   issuerRef:
     name: k8s-freipaul
     kind: ClusterIssuer
-    
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: k8s-matrix
+  namespace: envoy-gateway-system
+spec:
+  secretName: k8s-matrix-tls
+  dnsNames:
+    - "matrix.freipaul.com"
+  issuerRef:
+    name: k8s-freipaul
+    kind: ClusterIssuer
