@@ -31,14 +31,6 @@ gen-worker2:
 	--output ~/talos-lab/worker2.yaml --force
 validate-worker2: gen-worker2
 	talosctl validate --mode metal --config ~/talos-lab/worker2.yaml
-gen-worker3: SCHEMATIC=3f552d895931839cd4af4bece0cafebccc32c13d11f09b9ae461d4c44d03b275
-gen-worker3:
-	$(COMMON_OPTS) \
-	--config-patch-worker @patches/worker3.yaml \
-	--output-types worker \
-	--output ~/talos-lab/worker3.yaml --force
-validate-worker3: gen-worker3
-	talosctl validate --mode metal --config ~/talos-lab/worker3.yaml
 gen-storage1:
 	$(COMMON_OPTS) \
 	--config-patch-worker @patches/storage1.yaml \
