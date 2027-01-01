@@ -44,11 +44,15 @@ spec:
           - name: TUWUNEL_HTTP__IP_SOURCE
             value: "rightmost_x_forwarded_for"
           - name: TUWUNEL_FEDERATION__ENABLE
-            value: "false"
+            value: "true"
           - name: TUWUNEL_ROCKSDB__OPTIMIZE_FOR_SPINNING_DISKS
             value: "true"
           - name: TUWUNEL_REGISTRATION__ENABLE
             value: "true"
+          - name: TUWUNEL_WELL_KNOWN__CLIENT
+            value: "https://matrix.freipaul.com"
+          - name: TUWUNEL_WELL_KNOWN__SERVER
+            value: "matrix.freipaul.com:443"
           - name: TUWUNEL_REGISTRATION__TOKEN
             valueFrom:
               secretKeyRef:
