@@ -49,8 +49,19 @@ spec:
             value: "true"
           - name: TUWUNEL_REGISTRATION__ENABLE
             value: "true"
+          - name: TUWUNEL_LIVEKIT__URL
+            value: "wss://livekit.freipaul.com"
+          - name: TUWUNEL_LIVEKIT__API_KEY
+            value: "matrix"
+          - name: TUWUNEL_LIVEKIT__API_SECRET
+            valueFrom:
+              secretKeyRef:
+                name: matrix-secret
+                key: livekit-secret
           - name: TUWUNEL_WELL_KNOWN__CLIENT
             value: "https://matrix.freipaul.com"
+          - name: TUWUNEL_WELL_KNOWN__RTC_TRANSPORTS
+            value: '[{type = "livekit", url = "wss://livekit.freipaul.com"}]'
           - name: TUWUNEL_WELL_KNOWN__SERVER
             value: "matrix.freipaul.com:443"
           - name: TUWUNEL_REGISTRATION__TOKEN
