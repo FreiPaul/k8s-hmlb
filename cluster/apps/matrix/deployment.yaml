@@ -1,0 +1,85 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: matrix
+    namespace: matrix
+spec:
+  selector:
+    matchLabels:
+      app: matrix
+  replicas: 1
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: matrix
+    spec:
+      automountServiceAccountToken: false
+      hostUsers: false
+      terminationGracePeriodSeconds: 1800
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+      containers:
+      - name: matrix
+        image: ghcr.io/matrix-construct/tuwunel:v2.1.1
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1000
+          runAsGroup: 1000
+          allowPrivilegeEscalation: false
+          seccompProfile:
+            type: RuntimeDefault
+          capabilities:
+            drop:
+              - ALL
+        env:
+          - name: TUWUNEL_SERVER_NAME
+            value: "freipaul.com"
+          - name: TUWUNEL_HTTP__LISTEN__ADDRESS
+            value: "0.0.0.0"
+          - name: TUWUNEL_HTTP__IP_SOURCE
+            value: "rightmost_x_forwarded_for"
+          - name: TUWUNEL_FEDERATION__ENABLE
+            value: "false"
+          - name: TUWUNEL_ROCKSDB__OPTIMIZE_FOR_SPINNING_DISKS
+            value: "true"
+          - name: TUWUNEL_REGISTRATION__ENABLE
+            value: "true"
+          - name: TUWUNEL_REGISTRATION__TOKEN
+            valueFrom:
+              secretKeyRef:
+                name: matrix-secret
+                key: registration-token
+        ports:
+        - name: matrix
+          containerPort: 8008
+        volumeMounts:
+          - name: data
+            mountPath: /var/lib/tuwunel
+        resources:
+          requests:
+            memory: 256Mi
+          limits:
+            memory: 1Gi
+        livenessProbe:
+          exec:
+            command: ["tuwunel", "--health-check"]
+          initialDelaySeconds: 20
+          periodSeconds: 30
+        readinessProbe:
+          exec:
+            command: ["tuwunel", "--health-check"]
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        startupProbe:
+          exec:
+            command: ["tuwunel", "--health-check"]
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          failureThreshold: 180
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: matrix-data
