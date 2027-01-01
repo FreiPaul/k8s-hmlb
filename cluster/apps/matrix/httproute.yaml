@@ -33,6 +33,8 @@ spec:
       backendRefs:
         - name: matrix
           port: 8008
+      timeouts:
+        request: 300s
   parentRefs:
     - name: public
       namespace: envoy-gateway-system
