@@ -16,3 +16,4 @@ resources:
   - intel-gpu
   - apps/renovate
   - apps/matrix
+  - apps/backup

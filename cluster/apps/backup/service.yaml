@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: rhea
+  namespace: backup
+  annotations:
+    tailscale.com/tailnet-ip: "100.96.88.11"
+    tailscale.com/hostname: k8s-backup
+    tailscale.com/tags: "tag:k8s-backup"
+spec:
+  type: ExternalName
+  externalName: placeholder
