@@ -7,7 +7,7 @@ spec:
   selector:
     matchLabels:
       app: immich-server
-  replicas: 1
+  replicas: 0
   strategy:
     type: Recreate
   template:
@@ -17,7 +17,15 @@ spec:
     spec:
       enableServiceLinks: false
       automountServiceAccountToken: false
-      hostUsers: false
+      tolerations:
+        - key: role
+          operator: Equal
+          value: storage
+          effect: NoSchedule
+      securityContext:
+        runAsUser: 100000
+        runAsGroup: 100000
+        runAsNonRoot: true
       containers:
       - name: immich-server
         image: ghcr.io/immich-app/immich-server:v4.0.1
@@ -25,6 +33,9 @@ spec:
           allowPrivilegeEscalation: false
           seccompProfile:
             type: RuntimeDefault
+          capabilities:
+            drop:
+              - ALL
         env:
           - name: DB_HOSTNAME
             value: immich-postgres
@@ -83,7 +94,7 @@ spec:
       volumes:
         - name: data
           persistentVolumeClaim:
-            claimName: immich-data
+            claimName: immich-library
         - name: empty-dir
           emptyDir:
             sizeLimit: 2Gi

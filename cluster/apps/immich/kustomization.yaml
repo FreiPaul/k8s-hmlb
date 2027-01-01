@@ -7,3 +7,4 @@ resources:
   - server
   - networkpolicy.yaml
   - machine-learning
+  - library-volume.yaml
