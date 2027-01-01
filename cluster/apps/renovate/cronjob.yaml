@@ -39,7 +39,7 @@ spec:
             - name: RENOVATE_PLATFORM
               value: "github"
             - name: RENOVATE_GIT_AUTHOR
-              value: "150437266+FreiPaul@users.noreply.github.com"
+              value: "Renovate <150437266+FreiPaul@users.noreply.github.com>"
             - name: RENOVATE_REPOSITORIES
               value: "FreiPaul/k8s-hmlb,FreiPaul/k8s-hmlb-private"
             resources:
