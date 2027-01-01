@@ -22,9 +22,24 @@ spec:
       labels:
         app: nextcloud-postgres
     spec:
+      automountServiceAccountToken: false
+      hostUsers: false
+      securityContext:
+        fsGroup: 70
+        fsGroupChangePolicy: OnRootMismatch
       containers:
       - name: nextcloud-postgres
         image: postgres:18-alpine
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 70
+          runAsGroup: 70
+          allowPrivilegeEscalation: false
+          seccompProfile:
+            type: RuntimeDefault
+          capabilities:
+            drop:
+              - ALL
         env:
           - name: POSTGRES_USER
             valueFrom:
@@ -53,16 +68,13 @@ spec:
         livenessProbe:
           exec:
             command: ["sh", "-c", "pg_isready -h 127.0.0.1 -U \"$POSTGRES_USER\" -d postgres"]
-          initialDelaySeconds: 20
           periodSeconds: 30
         startupProbe:
           exec:
             command: ["sh", "-c", "pg_isready -h 127.0.0.1 -U \"$POSTGRES_USER\" -d postgres"]
-          initialDelaySeconds: 20
           periodSeconds: 30
           failureThreshold: 10
         readinessProbe:
           exec:
             command: ["sh", "-c", "pg_isready -h 127.0.0.1 -U \"$POSTGRES_USER\" -d postgres"]
-          initialDelaySeconds: 5
           periodSeconds: 10

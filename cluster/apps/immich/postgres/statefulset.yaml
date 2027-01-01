@@ -29,6 +29,9 @@ spec:
           sizeLimit: 128Mi
       automountServiceAccountToken: false
       hostUsers: false
+      securityContext:
+        fsGroup: 70
+        fsGroupChangePolicy: OnRootMismatch
       containers:
       - name: immich-postgres
         image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0
@@ -76,16 +79,13 @@ spec:
         livenessProbe:
           exec:
             command: ["sh", "-c", "pg_isready -h 127.0.0.1 -U \"$POSTGRES_USER\" -d postgres"]
-          initialDelaySeconds: 20
           periodSeconds: 30
         startupProbe:
           exec:
             command: ["sh", "-c", "pg_isready -h 127.0.0.1 -U \"$POSTGRES_USER\" -d postgres"]
-          initialDelaySeconds: 20
           periodSeconds: 30
           failureThreshold: 30
         readinessProbe:
           exec:
             command: ["sh", "-c", "pg_isready -h 127.0.0.1 -U \"$POSTGRES_USER\" -d postgres"]
-          initialDelaySeconds: 5
           periodSeconds: 10
