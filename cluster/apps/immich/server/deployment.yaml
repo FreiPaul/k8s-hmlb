@@ -16,9 +16,15 @@ spec:
         app: immich-server
     spec:
       enableServiceLinks: false
+      automountServiceAccountToken: false
+      hostUsers: false
       containers:
       - name: immich-server
         image: ghcr.io/immich-app/immich-server:v4.0.1
+        securityContext:
+          allowPrivilegeEscalation: false
+          seccompProfile:
+            type: RuntimeDefault
         env:
           - name: DB_HOSTNAME
             value: immich-postgres
