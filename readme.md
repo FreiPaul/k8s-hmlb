@@ -40,3 +40,5 @@ needed:
 ## ToDo
 - Backup Solution for Persistent Volumes
 - Faster SSD-backed storage for databases
+- Telemetry and Metrics (and deploy Grafana)
+- Setup Renovate
