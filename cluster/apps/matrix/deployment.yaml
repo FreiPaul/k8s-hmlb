@@ -23,7 +23,7 @@ spec:
         fsGroupChangePolicy: OnRootMismatch
       containers:
       - name: matrix
-        image: ghcr.io/matrix-construct/tuwunel:v2.1.1
+        image: ghcr.io/matrix-construct/tuwunel:v2.1.2
         securityContext:
           runAsNonRoot: true
           runAsUser: 1000
