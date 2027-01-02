@@ -17,3 +17,4 @@ resources:
   - apps/renovate
   - apps/matrix
   - apps/backup
+  - rbac/readaccess.yaml
