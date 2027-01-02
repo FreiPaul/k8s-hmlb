@@ -9,3 +9,15 @@ spec:
   resources:
     requests:
       storage: 20Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: immich-photos
+  namespace: immich
+spec:
+  storageClassName: longhorn-media
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 400Gi

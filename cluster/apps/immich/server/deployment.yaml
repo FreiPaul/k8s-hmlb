@@ -7,7 +7,7 @@ spec:
   selector:
     matchLabels:
       app: immich-server
-  replicas: 1
+  replicas: 0
   strategy:
     type: Recreate
   template:
@@ -94,7 +94,7 @@ spec:
       volumes:
         - name: data
           persistentVolumeClaim:
-            claimName: immich-library
+            claimName: immich-photos
         - name: empty-dir
           emptyDir:
             sizeLimit: 2Gi
